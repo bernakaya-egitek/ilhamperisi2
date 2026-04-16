@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>İlham Perisi - Eğlenceli Sınıf Modu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffd6e7,#c9f9ff,#d9d6ff);
+}
+
+.container{
+  background:white;
+  padding:30px;
+  border-radius:24px;
+  width:90%;
+  max-width:950px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.22);
+  border:6px solid #fff3a3;
+}
+
+h1{
+  color:#7c3aed;
+  font-size:34px;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  font-size:18px;
+  color:#555;
+  margin-bottom:20px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin:20px 0 30px;
+}
+
+.card{
+  background:linear-gradient(135deg,#eef7ff,#fdf1ff);
+  padding:20px;
+  font-size:22px;
+  border-radius:16px;
+  min-height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  text-align:center;
+  border:3px dashed #c4b5fd;
+}
+
+button{
+  font-size:22px;
+  padding:14px 28px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(135deg,#ff8a00,#ff4d6d);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 10px 20px rgba(255,77,109,0.25);
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+button:disabled{
+  opacity:0.7;
+  cursor:default;
+  transform:none;
+}
+
+.sparkle{
+  position:fixed;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:gold;
+  pointer-events:none;
+  animation:sparkle 900ms linear forwards;
+}
+
+@keyframes sparkle{
+  0%{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+  100%{
+    opacity:0;
+    transform:translateY(-40px) scale(0.2);
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>✨🧚‍♀️ İlham Perisi 🧚‍♀️✨</h1>
+  <div class="subtitle">Butona bas, seçenekler aksın, sonra ilhamın gelsin!</div>
+
+  <div class="grid">
+    <div class="card" id="k">👤 Karakter</div>
+    <div class="card" id="y">📍 Yer</div>
+    <div class="card" id="z">⏰ Zaman</div>
+    <div class="card" id="o">🎯 Olay</div>
+  </div>
+
+  <button id="btn" onclick="start()">🎲 İlham Getir</button>
+</div>
+
+<script>
+const karakterler = [
+  "👩‍🏫 Elif Öğretmen",
+  "👨‍🏫 Mehmet Öğretmen",
+  "👀 Meraklı komşu",
+  "♻️ Çevreci çocuk",
+  "👶 Üzgün çocuk",
+  "🚴 Bisikletli çocuk",
+  "👧 İlknur",
+  "👵 Tonton nine",
+  "👨‍🍳 Aşçı Osman Amca"
+];
+const yerler = [
+  "🏫 Okul bahçesi",
+  "📚 Sınıf",
+  "🌳 Park",
+  "🛒 Pazar yeri",
+  "🏙️ Sokak",
+  "🌲 Orman",
+  "🌊 Deniz kenarı",
+  "📖 Kütüphane",
+  "🏠 Ev",
+  "♻️ Geri dönüşüm merkezi"
+];
+
+const zamanlar = [
+  "🌅 Sabah erken saatlerde",
+  "🎒 Okul çıkışında",
+  "🎈 Hafta sonu",
+  "☀️ Yaz tatilinde",
+  "🌸 Bir ilkbahar günü",
+  "🌧️ Yağmurlu bir gün",
+  "🌇 Akşamüstü",
+  "🎉 Bir bayram günü",
+  "📅 Geçen hafta",
+  "🌬️ Rüzgarlı bir akşam"
+];
+
+const olaylar = [
+  "⚡ Bir gün boyunca elektriğin kesilmesi",
+  "🌈 Yağmurdan sonra gökkuşağını takip etmek",
+  "🥾 Doğa yürüyüşüne çıkmak",
+  "📦 Gizemli bir kutu bulmak",
+  "🤝 İhtiyacı olan birisine yardım etmek",
+  "🧸 Kırılan bir oyuncağı tamir etmek",
+  "🔍 Kaybolan eşyayı sahibine ulaştırmak",
+  "👫 Yeni bir arkadaş edinmek",
+  "🏁 Yarışma düzenlemek",
+  "✨ Yeni bir şey keşfetmek"
+];
+
+function rastgeleSec(dizi){
+  return dizi[Math.floor(Math.random() * dizi.length)];
+}
+
+let aktifAnimasyonlar = [];
+
+function tumAnimasyonlariDurdur(){
+  aktifAnimasyonlar.forEach(id => clearInterval(id));
+  aktifAnimasyonlar = [];
+}
+
+function spin(element, liste, sure){
+  const intervalId = setInterval(() => {
+    element.textContent = rastgeleSec(liste);
+  }, 80);
+
+  aktifAnimasyonlar.push(intervalId);
+
+  setTimeout(() => {
+    clearInterval(intervalId);
+    element.textContent = rastgeleSec(liste);
+    aktifAnimasyonlar = aktifAnimasyonlar.filter(id => id !== intervalId);
+  }, sure);
+}
+
+function isiltiEfekti(){
+  for(let i=0; i<18; i++){
+    const s = document.createElement("div");
+    s.className = "sparkle";
+    s.style.left = Math.random() * window.innerWidth + "px";
+    s.style.top = Math.random() * window.innerHeight + "px";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 900);
+  }
+}
+
+function start(){
+  tumAnimasyonlariDurdur();
+
+  const btn = document.getElementById("btn");
+  btn.disabled = true;
+
+  isiltiEfekti();
+
+  spin(document.getElementById("k"), karakterler, 1800);
+  spin(document.getElementById("y"), yerler, 2300);
+  spin(document.getElementById("z"), zamanlar, 2800);
+  spin(document.getElementById("o"), olaylar, 3300);
+
+  setTimeout(() => {
+    btn.disabled = false;
+  }, 3400);
+}
+</script>
+
+</body>
+</html>
